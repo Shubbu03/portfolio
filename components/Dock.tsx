@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -16,6 +17,7 @@ import {
 	XLogoIcon,
 } from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
+import { dissolveTheme } from "@/lib/pixel-dissolve";
 import { resumeFile } from "@/lib/resume";
 
 interface DockLinkProps {
@@ -27,7 +29,7 @@ interface DockLinkProps {
 
 interface DockButtonProps {
 	label: string;
-	onClick: () => void;
+	onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 	icon: ReactNode;
 }
 
@@ -126,9 +128,9 @@ function DockLink({ href, label, icon, target }: DockLinkProps) {
 function DockButton({ label, onClick, icon }: DockButtonProps) {
 	const [isTooltipVisible, setIsTooltipVisible] = useState(false);
 
-	function handleClick() {
+	function handleClick(event: MouseEvent<HTMLButtonElement>) {
 		setIsTooltipVisible(false);
-		onClick();
+		onClick(event);
 	}
 
 	return (
@@ -157,6 +159,9 @@ function DockButton({ label, onClick, icon }: DockButtonProps) {
 	);
 }
 
+const lightPalette = ["#ffffff", "#f5f5f5", "#e5e7eb"] as const;
+const darkPalette = ["#000000", "#0a0a0a", "#1f2937"] as const;
+
 function Separator() {
 	return <span aria-hidden="true" className="h-6 w-px bg-gray-600/70" />;
 }
@@ -174,6 +179,22 @@ export default function Dock() {
 	const isDark = resolvedTheme === "dark";
 	const themeLabel = `Switch to ${isDark ? "light" : "dark"} theme`;
 	const iconSize = 20;
+
+	function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+		const { left, top, width, height } =
+			event.currentTarget.getBoundingClientRect();
+		// Keyboard activation has no pointer position, so seed from the button center.
+		const origin =
+			event.detail === 0
+				? { x: left + width / 2, y: top + height / 2 }
+				: { x: event.clientX, y: event.clientY };
+
+		void dissolveTheme(
+			() => flushSync(() => setTheme(isDark ? "light" : "dark")),
+			origin,
+			{ palette: isDark ? darkPalette : lightPalette },
+		);
+	}
 
 	return (
 		<nav
@@ -223,7 +244,7 @@ export default function Dock() {
 				<Separator />
 				<DockButton
 					label={themeLabel}
-					onClick={() => setTheme(isDark ? "light" : "dark")}
+					onClick={toggleTheme}
 					icon={
 						isDark ? (
 							<SunIcon size={iconSize} weight="regular" />

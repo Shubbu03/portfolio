@@ -158,9 +158,10 @@ export const projects: Project[] = [
 	{
 		title: "CascadeHook",
 		description:
-			"A durable event delivery platform for reliable outbound webhooks, with idempotent ingestion, bounded retries, dead-letter handling, tenant isolation, and complete delivery history.",
+			"A hosted webhook delivery service. Publish an event once and it is signed, delivered to every subscribed endpoint, retried with jittered backoff for up to 72 hours, and recorded attempt by attempt for inspection and replay. Also has idempotent publishing, outbound requests restricted to public IPs, signing-secret rotation, and a free live webhook tester.",
+		liveLink:"https://cascadehook.com" ,
 		githubLink: "https://github.com/Shubbu03/cascadehook",
-		tags: ["TypeScript", "NestJS", "PostgreSQL", "BullMQ"],
+		tags: ["Go", "PostgreSQL", "Next.js", "TypeScript", "Cloudflare Workers"],
 		category: "web2",
 	},
 	{
