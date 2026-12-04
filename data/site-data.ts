@@ -51,4 +51,12 @@ export const blogPosts: BlogPost[] = [
 		href: "https://x.com/blackbaloon03/status/2060945552863535477",
 		author: "@blackbaloon03",
 	},
+	{
+		title:
+			"Why your Stripe webhook signature check fails",
+		date: "Dec 4, 2026",
+		dateTime: "2026-12-04",
+		href: "https://x.com/blackbaloon03/status/2128751012962091457",
+		author: "@blackbaloon03",
+	},
 ];
